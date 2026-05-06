@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Notes & Assessment</title>
+    <link rel="stylesheet" href="class.css">
+</head>
+<body>
+    <div class="bd"><header>
+        <h2>Class Data</h2>
+    </header>
+    <div class="data">
+        
+        <button class="a1" onclick="changeIframeContent('/web/mitk/control/class/today_data/')">Today Data</button>
+        <button class="a1" onclick="changeIframeContent('/web/mitk/control/day_by_day/')">All Data by Day</button>
+        <button class="a1" onclick="changeIframeContent('/web/mitk/control/Teacher/')">Teacher Data</button>
+    </div>
+</div>
+    
+
+    
+    <div class="home">
+        <iframe id="contentFrame" src="/web/mitk/control/class/today_data/"
+                frameborder="0" 
+                width="100%" 
+                height="850px">
+        </iframe>
+    </div>
+
+    <script>
+        
+        function changeIframeContent(url) {
+            const iframe = document.getElementById('contentFrame');
+            iframe.src = url; 
+        }
+    </script>
+</body>
+</html>

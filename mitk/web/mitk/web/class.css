@@ -1,0 +1,49 @@
+header
+{
+    text-align: center;
+    border-radius: 8px;
+
+}
+.data
+{
+    display: flex;
+    text-align: center;
+    justify-content: space-evenly;
+    height: 50px;
+    align-items: center;
+    border-radius: 8px;
+
+}
+button
+{
+    height: 30px;
+}
+.bd
+{
+    border-radius: 10px;
+    background-color: rgb(118, 114, 114);
+    border-color: aqua 10px;
+}
+
+.a1 {
+    background-color: #000000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.a1:hover {
+    background-color: #0056b3; 
+}
+
+.a1:active {
+    background-color: #003d80;
+}
+
+.home 
+{
+    margin-top: 5px;
+
+}

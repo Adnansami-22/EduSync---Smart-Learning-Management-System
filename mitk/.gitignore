@@ -1,0 +1,8 @@
+node_modules/
+build/
+dist/
+.gradle/
+.cache/
+*.apk
+*.zip
+*.mp4
