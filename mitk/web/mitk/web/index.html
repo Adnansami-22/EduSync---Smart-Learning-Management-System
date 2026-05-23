@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSync — VTU College Portal</title>
+  <meta name="description" content="EduSync — A Smart Offline Learning Management System designed to organize academic resources in a clear and structured manner without internet connectivity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<div id="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🎓</div>
+      <div>
+        <div class="brand-name">EduSync</div>
+        <div class="brand-sub">VTU · College Portal</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Main</div>
+        <div class="nav-item active" data-page="dashboard" onclick="nav('dashboard')">
+          <span class="nav-icon">🏠</span> Dashboard
+        </div>
+      </div>
+      <div class="nav-section" id="nav-sec-academic">
+        <div class="nav-label">Academic</div>
+        <div class="nav-item" id="nav-schedule" data-page="schedule" onclick="nav('schedule')">
+          <span class="nav-icon">📅</span> Classroom & Schedule
+        </div>
+        <div class="nav-item" id="nav-courses" data-page="courses" onclick="nav('courses')">
+          <span class="nav-icon">📚</span> Course Materials
+        </div>
+        <div class="nav-item" id="nav-teachers" data-page="teachers" onclick="nav('teachers')">
+          <span class="nav-icon">👨‍🏫</span> Faculty Directory
+        </div>
+        <div class="nav-item" id="nav-students" data-page="students" onclick="nav('students')" style="display:none">
+          <span class="nav-icon">🧑‍🎓</span> Student Directory
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">About</div>
+        <div class="nav-item" data-page="college" onclick="nav('college')">
+          <span class="nav-icon">🏛️</span> College Info
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div style="margin-bottom:4px">KLE College of Engineering and Technology</div>
+      <div>Affiliated to <strong>VTU, Belagavi</strong></div>
+      <div style="margin-top:6px;color:var(--accent2)">2021 CBCS Scheme</div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <div class="main" id="main-wrap">
+
+    <!-- Topbar -->
+    <header class="topbar" id="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge" style="cursor:pointer;background:rgba(239,68,68,0.15);color:var(--red);border-color:rgba(239,68,68,0.3)" onclick="doLogout()">
+          Log out
+        </div>
+        <div class="topbar-badge" id="topbar-dept-badge">
+          <span class="dot"></span> All Depts · VTU
+        </div>
+        <div class="topbar-badge" id="topbar-clock"></div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div id="content" style="flex:1;overflow-y:auto;"></div>
+
+  </div>
+</div>
+
+<!-- ── Bottom Nav (Mobile) ── -->
+<nav class="bottom-nav" id="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="bottom-nav-item active" data-page="dashboard" onclick="nav('dashboard')">
+      <span class="bottom-nav-icon">🏠</span>Home
+    </div>
+    <div class="bottom-nav-item" data-page="schedule" onclick="nav('schedule')">
+      <span class="bottom-nav-icon">📅</span>Schedule
+    </div>
+    <div class="bottom-nav-item" data-page="courses" onclick="nav('courses')">
+      <span class="bottom-nav-icon">📚</span>Courses
+    </div>
+    <div class="bottom-nav-item" data-page="teachers" onclick="nav('teachers')">
+      <span class="bottom-nav-icon">👨‍🏫</span>Faculty
+    </div>
+    <div class="bottom-nav-item" data-page="students" onclick="nav('students')">
+      <span class="bottom-nav-icon">🧑‍🎓</span>Students
+    </div>
+  </div>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Live clock
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('topbar-clock').textContent =
+      now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
